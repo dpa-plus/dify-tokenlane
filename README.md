@@ -1,16 +1,41 @@
-# Tokenlane for Dify
+<p align="center">
+  <a href="https://tokenlane.de/"><img src="https://raw.githubusercontent.com/dpa-plus/dify-tokenlane/main/.github/assets/tokenlane.png" width="100%" alt="Tokenlane for Dify" /></a>
+</p>
 
-Connect a [Tokenlane business workspace](https://tokenlane.de/) to Dify with one inference key. The provider includes three chat models and BGE-M3 embeddings. [Source and issues](https://github.com/dpa-plus/dify-tokenlane).
+<p align="center">
+  <a href="#install"><strong>Install</strong></a> &nbsp;·&nbsp; <a href="#try-knowledge-retrieval"><strong>Knowledge retrieval</strong></a> &nbsp;·&nbsp; <a href="PRIVACY.md"><strong>Privacy</strong></a> &nbsp;·&nbsp; <a href="https://tokenlane.de/docs"><strong>Tokenlane docs</strong></a>
+</p>
 
-## Setup
+Build a Dify chat app that answers questions from your own documents. Use **BGE-M3** for retrieval and choose from three chat models in the same Tokenlane workspace.
 
-1. Install the plugin. In the workspace's model provider settings, open Tokenlane and enter a dedicated API key with a spending limit. Use a separate key per workspace. The plugin checks it against `GET https://api.tokenlane.de/v1/key` without generating tokens.
-2. Allow outbound HTTPS to `api.tokenlane.de` on port 443 from the plugin runtime. Ensure the key allows the models you select. The preset list is shared across workspaces. Tokenlane enforces the key's access when a request runs.
-3. In a chat node select DeepSeek V4.1 Flash 1017, GLM 5.3 Flash or Kimi K3.1 Pro. Start with the automatic route and reasoning defaults. To reduce time to first token choose latency. To prioritize output speed choose throughput. Price prefers cheaper eligible routes. No option overrides workspace policy.
+## Install
 
-## Internal knowledge example
+Build the plugin with the [Dify plugin CLI](https://github.com/langgenius/dify-plugin-daemon/releases) from the parent directory of the checkout.
 
-Create a test knowledge base with the sentence “Project Birch ships on 18 March.” Index it using BGE-M3. Add a Knowledge Retrieval node using the question as the query. Feed its result into the LLM node's context, then ask “When does Project Birch ship?” The answer should include 18 March. Keep the same embedding model for queries and indexing. Rebuild the index before changing embedding models.
+```sh
+git clone https://github.com/dpa-plus/dify-tokenlane.git
+dify plugin package ./dify-tokenlane -o tokenlane.difypkg
+```
+
+Install the local package in Dify if your workspace allows it. Open **Model Providers → Tokenlane** and supply a dedicated inference key with a spending limit. Use a separate key per workspace.
+
+The plugin runtime needs outbound HTTPS access to `api.tokenlane.de` on port 443. Validation calls `GET /v1/key` without generating tokens. The model list is shared across workspaces. Tokenlane checks model access when you send a request.
+
+| Task | Model |
+| --- | --- |
+| Chat and tool calling | DeepSeek V4.1 Flash 1017, GLM 5.3 Flash or Kimi K3.1 Pro |
+| Document indexing and queries | BGE-M3 |
+
+## Try knowledge retrieval
+
+1. Add a document containing **Project Birch ships on 18 March.** to a test knowledge base.
+2. Index it with BGE-M3. Use the same model for queries and rebuild the index if you change models.
+3. Connect **Knowledge Retrieval** to the **LLM** node’s context. Pass the user’s question to the retrieval step.
+4. Ask **When does Project Birch ship?** Check that the retrieved passage and the answer both mention **18 March**.
+
+## Routing
+
+Start with automatic routing and the default reasoning setting. Choose **Latency** for a shorter wait before the first token, **Throughput** for faster generation or **Price** to prefer cheaper eligible routes. Workspace policies always apply.
 
 ## Controls and costs
 
@@ -20,4 +45,8 @@ The listed EUR rates are catalog estimates from 14 December 2026. Routing, cache
 
 To disconnect, switch affected workflows and knowledge bases first. Remove the credential in Dify and revoke it in Tokenlane.
 
-Contact the maintainer through [GitHub Issues](https://github.com/dpa-plus/dify-tokenlane/issues). Never post credentials or customer content.
+---
+
+[Tokenlane](https://tokenlane.de/) · [Integration examples](https://github.com/dpa-plus/tokenlane-examples) · [Report an issue](https://github.com/dpa-plus/dify-tokenlane/issues)
+
+Keep keys, prompts and customer data out of public issues.
