@@ -37,11 +37,20 @@ The plugin runtime needs outbound HTTPS access to `api.tokenlane.de` on port 443
 
 Start with automatic routing and the default reasoning setting. Choose **Latency** for a shorter wait before the first token, **Throughput** for faster generation or **Price** to prefer cheaper eligible routes. Workspace policies always apply.
 
+## Privacy and failover
+
+For an internal knowledge base, set **Privacy and storage → Jurisdiction** on a dedicated Tokenlane key before indexing. Choose **EU-operated** or **Sovereign EU** to enforce a hosting class across chat and embeddings. The [key policy](https://tokenlane.de/docs/guides/privacy-and-compliance) applies to every eligible route, including fallbacks.
+
+In a Dify chat node, require zero provider retention or exclude training on customer data. These filters can narrow the key policy. If no eligible route remains, the call fails. Disable fallback to avoid switching routes. To apply restrictions to embeddings too, set them on the key.
+
 ## Controls and costs
 
-The chat node can mask phone numbers and emails before inference. This is off by default, uses an extra detector and can incur charges. It does not cover indexing or Dify storage. See [privacy](PRIVACY.md). For structured workflows, use Dify's tools. Gateway defaults for [tool repair](https://tokenlane.de/docs/guides/tool-call-healing) apply.
+**Web search** sends a search query to Staan on each enabled call, requests up to three results and incurs additional charges. It requires the web_search permission and cannot be combined with zero data retention. Keep search off for private knowledge bases.
 
-The listed EUR rates are catalog estimates from 14 December 2026. Routing, cache use, processing and fees affect the final amount. Check the Tokenlane workspace receipt. A valid key does not guarantee model access or available credit.
+
+The chat node can mask phone numbers and emails before inference. This is off by default, uses an extra detector and can incur charges. It does not cover indexing or Dify storage. See [privacy](PRIVACY.md). For structured workflows, use Dify's tools. Choose auto, on or off for [tool call repair](https://tokenlane.de/docs/guides/tool-call-healing) and [JSON repair](https://tokenlane.de/docs/guides/json-healing). Auto leaves the gateway default in place.
+
+The listed EUR rates are catalog estimates from 15 December 2026. Routing, cache use, processing and fees affect the final amount. Check the Tokenlane workspace receipt. A valid key does not guarantee model access or available credit.
 
 To disconnect, switch affected workflows and knowledge bases first. Remove the credential in Dify and revoke it in Tokenlane.
 

@@ -1,7 +1,11 @@
 version: 0.1.0
 type: plugin
-tags: [rag, agent]
+tags: [business]
 author: tokenlane
+contact: info@dpa.plus
+network:
+  domains:
+    - api.tokenlane.de
 repo: https://github.com/dpa-plus/dify-tokenlane
 name: tokenlane
 label:

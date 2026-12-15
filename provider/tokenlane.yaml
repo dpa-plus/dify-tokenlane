@@ -2,7 +2,7 @@ provider: tokenlane
 label:
   en_US: Tokenlane
 description:
-  en_US: Chat, tools and document embeddings for Tokenlane business workspaces.
+  en_US: Route chat by cost or speed, require zero retention, mask contacts and embed documents.
   zh_Hans: 适用于 Tokenlane 企业工作区的聊天、工具调用和文档嵌入。
 icon_small:
   en_US: icon.svg
@@ -11,9 +11,9 @@ icon_large:
 background: "#F5F7FA"
 help:
   title:
-    en_US: Create a Tokenlane business workspace key
+    en_US: Set hosting and privacy rules for your key
   url:
-    en_US: https://tokenlane.de/
+    en_US: https://tokenlane.de/docs/guides/privacy-and-compliance
 supported_model_types: [llm, text-embedding]
 configurate_methods: [predefined-model]
 provider_credential_schema:
