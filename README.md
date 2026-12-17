@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://marketplace.dify.ai/plugins/tokenlane/tokenlane"><strong>Install from Dify Marketplace</strong></a> &nbsp;·&nbsp; <a href="#try-knowledge-retrieval"><strong>Knowledge retrieval</strong></a> &nbsp;·&nbsp; <a href="PRIVACY.md"><strong>Privacy</strong></a> &nbsp;·&nbsp; <a href="https://tokenlane.de/docs"><strong>Tokenlane docs</strong></a>
+  <a href="https://marketplace.dify.ai/plugin/tokenlane/tokenlane"><strong>Install from Dify Marketplace</strong></a> &nbsp;·&nbsp; <a href="#try-knowledge-retrieval"><strong>Knowledge retrieval</strong></a> &nbsp;·&nbsp; <a href="PRIVACY.md"><strong>Privacy</strong></a> &nbsp;·&nbsp; <a href="https://tokenlane.de/docs/guides/dify"><strong>Setup guide</strong></a>
 </p>
 
 Build a Dify chat app that answers questions from your own documents. Use **BGE-M3** to find relevant passages and choose one of three chat models to write the answer.
@@ -12,7 +12,7 @@ Build a Dify chat app that answers questions from your own documents. Use **BGE-
 
 You need a Tokenlane business account and permission to manage model providers in your Dify workspace. Tokenlane charges for model calls.
 
-1. As a workspace owner or admin, install [Tokenlane from the Dify Marketplace](https://marketplace.dify.ai/plugins/tokenlane/tokenlane).
+1. As a workspace owner or admin, install [Tokenlane from the Dify Marketplace](https://marketplace.dify.ai/plugin/tokenlane/tokenlane).
 2. Create a dedicated [Tokenlane inference key](https://tokenlane.de/keys) with a spending limit for this workspace.
 3. In Dify Cloud, open [Integrations → Model Provider](https://docs.dify.ai/en/cloud/use-dify/workspace/model-providers). On the **Tokenlane** card, select **Add API Key** and paste the key into **Workspace API key**.
 
